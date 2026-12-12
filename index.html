@@ -289,9 +289,9 @@ document.getElementById('contact-form').addEventListener('submit', async functio
 <dialog id="book-dialog" aria-labelledby="book-title" style="width: min(520px, calc(100vw - 32px)); box-sizing: border-box; border: 1px solid #3A3220; border-radius: 24px; padding: 34px 30px 30px; background: #110F0A; color: #E8ECF2; font-family: Heebo, sans-serif">
 <button type="button" data-close aria-label="Close" style="position: absolute; top: 14px; right: 16px; background: none; border: 0; color: #8A94A3; font-size: 28px; line-height: 1; cursor: pointer">&times;</button>
 <div id="book-step1">
-<p style="margin: 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #E2B340">Step 1 of 2</p>
+<p style="margin: 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #E2B340">Before we talk</p>
 <h2 id="book-title" style="margin: 8px 0 6px; font-family: Rubik, sans-serif; font-weight: 800; font-size: 30px">Book a 30-minute call</h2>
-<p style="margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: #A4AEBB">Tell us a little about yourself, then pick a time that suits you.</p>
+<p style="margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: #A4AEBB">Tell us a little about yourself. Next, our calendar opens so you can pick a free 30-minute slot. You will get a Google Meet link by email.</p>
 <form id="book-form" action="https://formspree.io/f/xpprpbod" method="POST" style="display: grid; gap: 14px">
 <input type="hidden" name="_subject" value="Call booking: new lead from the Terrax website">
 <input type="hidden" name="source" value="Book a call">
@@ -299,39 +299,28 @@ document.getElementById('contact-form').addEventListener('submit', async functio
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #B7C0CC">First name<input name="first_name" required autocomplete="given-name" style="width: 100%; box-sizing: border-box; background: #0B0F14; border: 1px solid #3A4352; border-radius: 14px; color: #E8ECF2; font: inherit; font-size: 17px; padding: 14px 16px"></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #B7C0CC">Job title<input name="job_title" required autocomplete="organization-title" style="width: 100%; box-sizing: border-box; background: #0B0F14; border: 1px solid #3A4352; border-radius: 14px; color: #E8ECF2; font: inherit; font-size: 17px; padding: 14px 16px"></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #B7C0CC">Company<input name="company" required autocomplete="organization" style="width: 100%; box-sizing: border-box; background: #0B0F14; border: 1px solid #3A4352; border-radius: 14px; color: #E8ECF2; font: inherit; font-size: 17px; padding: 14px 16px"></label>
-<button type="submit" class="btn" style="border: 0; cursor: pointer; background: #E2B340; color: #0A0C10; font: inherit; font-weight: 700; font-size: 18px; padding: 16px 36px; border-radius: 999px; margin-top: 6px">Continue to calendar</button>
+<button type="submit" class="btn" style="border: 0; cursor: pointer; background: #E2B340; color: #0A0C10; font: inherit; font-weight: 700; font-size: 18px; padding: 16px 36px; border-radius: 999px; margin-top: 6px">Continue to choose a time</button>
 <p id="book-status" role="status" style="margin: 0; min-height: 1.4em; font-size: 15px; color: #E2B340"></p>
 </form>
-</div>
-<div id="book-step2" hidden style="text-align: center">
-<p style="margin: 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #E2B340">Step 2 of 2</p>
-<h2 style="margin: 8px 0 10px; font-family: Rubik, sans-serif; font-weight: 800; font-size: 30px">Thanks, <span id="book-name"></span>!</h2>
-<p style="margin: 0 0 26px; font-size: 16px; line-height: 1.6; color: #A4AEBB">Now choose a free 30-minute slot. You'll receive a Google Meet link by email.</p>
-<a href="https://calendar.app.google/NRRhz3HUpzBYBuh96" target="_blank" rel="noopener" class="btn" style="display: inline-block; text-decoration: none; border: 0; cursor: pointer; background: #E2B340; color: #0A0C10; font: inherit; font-weight: 700; font-size: 18px; padding: 16px 36px; border-radius: 999px">Choose a time</a>
 </div>
 </dialog>
 <style>#book-dialog::backdrop{background:rgba(3,5,8,.75);backdrop-filter:blur(3px)}</style>
 <script>
 (function () {
   var dlg = document.getElementById('book-dialog'), form = document.getElementById('book-form'), status = document.getElementById('book-status');
-  var s1 = document.getElementById('book-step1'), s2 = document.getElementById('book-step2');
   function open(e) { e.preventDefault(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
   document.querySelectorAll('[data-book]').forEach(function (a) { a.addEventListener('click', open); });
   dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-  form.addEventListener('submit', async function (e) {
+  form.addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = form.querySelector('button[type=submit]');
-    btn.disabled = true; btn.textContent = 'One moment…'; status.textContent = '';
+    btn.disabled = true; btn.textContent = 'Opening calendar…';
+    var go = function () { window.location.href = 'https://calendar.app.google/NRRhz3HUpzBYBuh96'; };
     try {
-      var res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error();
-      document.getElementById('book-name').textContent = form.first_name.value.trim();
-      s1.hidden = true; s2.hidden = false;
-    } catch (err) {
-      status.textContent = 'Something went wrong. Please try again in a moment.';
-    }
-    btn.disabled = false; btn.textContent = 'Continue to calendar';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, keepalive: true }).then(go, go);
+    } catch (err) { go(); }
+    setTimeout(go, 2500);
   });
 })();
 </script>
