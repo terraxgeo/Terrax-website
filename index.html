@@ -311,7 +311,7 @@ document.getElementById('contact-form').addEventListener('submit', async functio
 <p id="slot-msg" style="margin: 24px 0; text-align: center; color: #8A94A3">Loading available times…</p>
 <div id="slot-days" class="slot-days" role="tablist" aria-label="Day"></div>
 <div id="slot-times" class="slot-times" aria-label="Time"></div>
-<div id="slot-confirm" hidden style="margin-top: 22px; text-align: center">
+<div id="slot-confirm" hidden style="position: sticky; bottom: -30px; margin: 22px -30px -30px; padding: 16px 30px 20px; text-align: center; background: linear-gradient(to bottom, rgba(17,15,10,0), #110F0A 30%)">
 <button type="button" id="slot-book" class="btn" style="border: 0; cursor: pointer; background: #E2B340; color: #0A0C10; font: inherit; font-weight: 700; font-size: 18px; padding: 16px 30px; border-radius: 999px"></button>
 <p id="slot-err" role="alert" style="margin: 12px 0 0; min-height: 1.3em; font-size: 15px; color: #F2A65A"></p>
 </div>
@@ -340,7 +340,7 @@ document.getElementById('contact-form').addEventListener('submit', async functio
 .slot-time:hover{border-color:#E2B340}
 .slot-time[aria-pressed=true]{border-color:#E2B340;background:#E2B340;color:#0A0C10;font-weight:700}
 .book-x{position:absolute;top:14px;right:16px;background:none;border:0;color:#8A94A3;font-size:28px;line-height:1;cursor:pointer}
-@media (max-width:640px){#book-dialog{padding:28px 16px 18px}}
+@media (max-width:640px){#book-dialog{padding:28px 16px 18px}#slot-confirm{margin:22px -16px -18px!important;padding:16px 16px 18px!important;bottom:-18px!important}}
 </style>
 <script>
 (function () {
@@ -400,6 +400,7 @@ document.getElementById('contact-form').addEventListener('submit', async functio
         b.setAttribute('aria-pressed', 'true'); chosen = iso; errEl.textContent = '';
         bookBtn.textContent = 'Book ' + fmt(new Date(iso), { weekday: 'short', day: 'numeric', month: 'short' }) + ' at ' + b.textContent;
         confirmEl.hidden = false; bookBtn.disabled = false;
+        setTimeout(function () { bookBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 30);
       });
       timesEl.appendChild(b);
     });
