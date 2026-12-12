@@ -303,6 +303,12 @@ document.getElementById('contact-form').addEventListener('submit', async functio
 <p id="book-status" role="status" style="margin: 0; min-height: 1.4em; font-size: 15px; color: #E2B340"></p>
 </form>
 </div>
+<div id="book-thanks" hidden style="text-align: center; padding: 10px 0 4px">
+<div aria-hidden="true" style="width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; background: #E2B340; color: #0A0C10; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 700">&#10003;</div>
+<h2 style="margin: 0 0 10px; font-family: Rubik, sans-serif; font-weight: 800; font-size: 30px">Thank you, <span id="book-name"></span>!</h2>
+<p style="margin: 0 0 22px; font-size: 18px; line-height: 1.6; color: #B7C0CC">We'll be in touch shortly.</p>
+<p style="margin: 0; font-size: 15px; color: #8A94A3">Opening our calendar so you can pick a time…</p>
+</div>
 </dialog>
 <style>#book-dialog::backdrop{background:rgba(3,5,8,.75);backdrop-filter:blur(3px)}</style>
 <script>
@@ -315,12 +321,14 @@ document.getElementById('contact-form').addEventListener('submit', async functio
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = form.querySelector('button[type=submit]');
-    btn.disabled = true; btn.textContent = 'Opening calendar…';
-    var go = function () { window.location.href = 'https://calendar.app.google/NRRhz3HUpzBYBuh96'; };
+    btn.disabled = true;
     try {
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, keepalive: true }).then(go, go);
-    } catch (err) { go(); }
-    setTimeout(go, 2500);
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, keepalive: true }).catch(function () {});
+    } catch (err) {}
+    document.getElementById('book-name').textContent = form.first_name.value.trim();
+    document.getElementById('book-step1').hidden = true;
+    document.getElementById('book-thanks').hidden = false;
+    setTimeout(function () { window.location.href = 'https://calendar.app.google/NRRhz3HUpzBYBuh96'; }, 3000);
   });
 })();
 </script>
