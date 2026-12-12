@@ -353,13 +353,13 @@ document.getElementById('contact-form').addEventListener('submit', async functio
     document.getElementById('book-name').textContent = name;
     s1.hidden = true; s2.hidden = false; dlg.classList.add('wide');
 
-    var config = { layout: 'month_view', theme: 'dark', name: name, email: fd.get('email').trim(),
+    var config = { layout: 'week_view', theme: 'dark', name: name, email: fd.get('email').trim(),
       notes: 'Job title: ' + fd.get('job_title').trim() + '\nCompany: ' + fd.get('company').trim() };
     if (!calStarted) {
       calStarted = true;
       loadCal();
       Cal('init', 'terrax', { origin: 'https://cal.com' });
-      Cal.ns.terrax('ui', { theme: 'dark', hideEventTypeDetails: true, layout: 'month_view', cssVarsPerTheme: { dark: { 'cal-brand': '#E2B340' } } });
+      Cal.ns.terrax('ui', { theme: 'dark', hideEventTypeDetails: true, layout: 'week_view', cssVarsPerTheme: { dark: { 'cal-brand': '#E2B340' } } });
       Cal.ns.terrax('on', { action: 'bookingSuccessful', callback: showThanks });
       Cal.ns.terrax('on', { action: 'bookingSuccessfulV2', callback: showThanks });
       Cal.ns.terrax('on', { action: 'linkReady', callback: function () { var l = document.getElementById('cal-loading'); if (l) l.remove(); } });
