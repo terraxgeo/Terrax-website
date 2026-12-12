@@ -286,12 +286,12 @@ document.getElementById('contact-form').addEventListener('submit', async functio
 
 </div>
 </div>
-<dialog id="book-dialog" aria-labelledby="book-title" style="width: min(520px, calc(100vw - 32px)); box-sizing: border-box; border: 1px solid #3A3220; border-radius: 24px; padding: 34px 30px 30px; background: #110F0A; color: #E8ECF2; font-family: Heebo, sans-serif">
-<button type="button" data-close aria-label="Close" style="position: absolute; top: 14px; right: 16px; background: none; border: 0; color: #8A94A3; font-size: 28px; line-height: 1; cursor: pointer">&times;</button>
+<dialog id="book-dialog" aria-labelledby="book-title">
+<button type="button" data-close aria-label="Close" class="book-x">&times;</button>
 <div id="book-step1">
-<p style="margin: 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #E2B340">Before we talk</p>
+<p style="margin: 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #E2B340">Step 1 of 2 · Your details</p>
 <h2 id="book-title" style="margin: 8px 0 6px; font-family: Rubik, sans-serif; font-weight: 800; font-size: 30px">Book a 30-minute call</h2>
-<p style="margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: #A4AEBB">Tell us a little about yourself. Next, our calendar opens so you can pick a free 30-minute slot. You will get a Google Meet link by email.</p>
+<p style="margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: #A4AEBB">Tell us a little about yourself, then pick a free slot. You'll get a Google Meet link by email.</p>
 <form id="book-form" action="https://formspree.io/f/xpprpbod" method="POST" style="display: grid; gap: 14px">
 <input type="hidden" name="_subject" value="Call booking: new lead from the Terrax website">
 <input type="hidden" name="source" value="Book a call">
@@ -299,36 +299,74 @@ document.getElementById('contact-form').addEventListener('submit', async functio
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #B7C0CC">First name<input name="first_name" required autocomplete="given-name" style="width: 100%; box-sizing: border-box; background: #0B0F14; border: 1px solid #3A4352; border-radius: 14px; color: #E8ECF2; font: inherit; font-size: 17px; padding: 14px 16px"></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #B7C0CC">Job title<input name="job_title" required autocomplete="organization-title" style="width: 100%; box-sizing: border-box; background: #0B0F14; border: 1px solid #3A4352; border-radius: 14px; color: #E8ECF2; font: inherit; font-size: 17px; padding: 14px 16px"></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #B7C0CC">Company<input name="company" required autocomplete="organization" style="width: 100%; box-sizing: border-box; background: #0B0F14; border: 1px solid #3A4352; border-radius: 14px; color: #E8ECF2; font: inherit; font-size: 17px; padding: 14px 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #B7C0CC">Email <span style="font-size: 13px; color: #8A94A3">(for the meeting invite)</span><input name="email" type="email" required autocomplete="email" dir="ltr" style="width: 100%; box-sizing: border-box; background: #0B0F14; border: 1px solid #3A4352; border-radius: 14px; color: #E8ECF2; font: inherit; font-size: 17px; padding: 14px 16px"></label>
 <button type="submit" class="btn" style="border: 0; cursor: pointer; background: #E2B340; color: #0A0C10; font: inherit; font-weight: 700; font-size: 18px; padding: 16px 36px; border-radius: 999px; margin-top: 6px">Continue to choose a time</button>
-<p id="book-status" role="status" style="margin: 0; min-height: 1.4em; font-size: 15px; color: #E2B340"></p>
 </form>
+</div>
+<div id="book-step2" hidden>
+<p style="margin: 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #E2B340">Step 2 of 2 · Pick a time</p>
+<h2 style="margin: 8px 0 16px; font-family: Rubik, sans-serif; font-weight: 800; font-size: 30px">Choose a free 30-minute slot</h2>
+<div id="cal-inline" style="width: 100%; min-height: 520px; overflow: auto; border-radius: 16px"><p id="cal-loading" style="margin: 40px 0; text-align: center; color: #8A94A3">Loading available times…</p></div>
 </div>
 <div id="book-thanks" hidden style="text-align: center; padding: 10px 0 4px">
 <div aria-hidden="true" style="width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; background: #E2B340; color: #0A0C10; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 700">&#10003;</div>
 <h2 style="margin: 0 0 10px; font-family: Rubik, sans-serif; font-weight: 800; font-size: 30px">Thank you, <span id="book-name"></span>!</h2>
-<p style="margin: 0 0 22px; font-size: 18px; line-height: 1.6; color: #B7C0CC">We'll be in touch shortly.</p>
-<p style="margin: 0; font-size: 15px; color: #8A94A3">Opening our calendar so you can pick a time…</p>
+<p style="margin: 0 0 8px; font-size: 18px; line-height: 1.6; color: #B7C0CC">We'll be in touch shortly.</p>
+<p style="margin: 0 0 24px; font-size: 15px; color: #8A94A3">Your call is booked. The Google Meet link is on its way to your inbox.</p>
+<button type="button" data-close class="btn" style="border: 0; cursor: pointer; background: #E2B340; color: #0A0C10; font: inherit; font-weight: 700; font-size: 18px; padding: 16px 36px; border-radius: 999px">Close</button>
 </div>
 </dialog>
-<style>#book-dialog::backdrop{background:rgba(3,5,8,.75);backdrop-filter:blur(3px)}</style>
+<style>
+#book-dialog{width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px);box-sizing:border-box;border:1px solid #3A3220;border-radius:24px;padding:34px 30px 30px;background:#110F0A;color:#E8ECF2;font-family:Heebo,sans-serif;overflow:auto}
+#book-dialog.wide{width:min(1000px,calc(100vw - 24px))}
+#book-dialog::backdrop{background:rgba(3,5,8,.75);backdrop-filter:blur(3px)}
+.book-x{position:absolute;top:14px;right:16px;background:none;border:0;color:#8A94A3;font-size:28px;line-height:1;cursor:pointer}
+@media (max-width:640px){#book-dialog{padding:28px 16px 18px}}
+</style>
 <script>
 (function () {
-  var dlg = document.getElementById('book-dialog'), form = document.getElementById('book-form'), status = document.getElementById('book-status');
+  var CAL_LINK = 'nimrod-gal-wxix7q/30min';
+  var dlg = document.getElementById('book-dialog'), form = document.getElementById('book-form');
+  var s1 = document.getElementById('book-step1'), s2 = document.getElementById('book-step2'), s3 = document.getElementById('book-thanks');
+  var calStarted = false, done = false;
+
   function open(e) { e.preventDefault(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
   document.querySelectorAll('[data-book]').forEach(function (a) { a.addEventListener('click', open); });
-  dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
+  dlg.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { if (done) { s3.hidden = true; s1.hidden = false; form.reset(); dlg.classList.remove('wide'); done = false; } });
+
+  function loadCal() {
+    (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement('script')).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === 'string') { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ['initNamespace', namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, 'https://app.cal.com/embed/embed.js', 'init');
+  }
+
+  function showThanks() {
+    if (done) return; done = true;
+    s2.hidden = true; s3.hidden = false; dlg.classList.remove('wide');
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var btn = form.querySelector('button[type=submit]');
-    btn.disabled = true;
-    try {
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, keepalive: true }).catch(function () {});
-    } catch (err) {}
-    document.getElementById('book-name').textContent = form.first_name.value.trim();
-    document.getElementById('book-step1').hidden = true;
-    document.getElementById('book-thanks').hidden = false;
-    setTimeout(function () { window.location.href = 'https://calendar.app.google/NRRhz3HUpzBYBuh96'; }, 3000);
+    var fd = new FormData(form);
+    try { fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, keepalive: true }).catch(function () {}); } catch (err) {}
+    var name = fd.get('first_name').trim();
+    document.getElementById('book-name').textContent = name;
+    s1.hidden = true; s2.hidden = false; dlg.classList.add('wide');
+
+    var config = { layout: 'month_view', theme: 'dark', name: name, email: fd.get('email').trim(),
+      notes: 'Job title: ' + fd.get('job_title').trim() + '\nCompany: ' + fd.get('company').trim() };
+    if (!calStarted) {
+      calStarted = true;
+      loadCal();
+      Cal('init', 'terrax', { origin: 'https://cal.com' });
+      Cal.ns.terrax('ui', { theme: 'dark', hideEventTypeDetails: true, layout: 'month_view', cssVarsPerTheme: { dark: { 'cal-brand': '#E2B340' } } });
+      Cal.ns.terrax('on', { action: 'bookingSuccessful', callback: showThanks });
+      Cal.ns.terrax('on', { action: 'bookingSuccessfulV2', callback: showThanks });
+      Cal.ns.terrax('on', { action: 'linkReady', callback: function () { var l = document.getElementById('cal-loading'); if (l) l.remove(); } });
+    } else {
+      document.getElementById('cal-inline').innerHTML = '';
+    }
+    Cal.ns.terrax('inline', { elementOrSelector: '#cal-inline', calLink: CAL_LINK, config: config });
   });
 })();
 </script>
